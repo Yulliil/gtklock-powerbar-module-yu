@@ -28,9 +28,9 @@ static int self_id;
 
 static gboolean show_labels = FALSE;
 static gboolean linked_buttons = FALSE;
-static gchar *reboot_command = "systemctl reboot";
-static gchar *poweroff_command = "systemctl -i poweroff";
-static gchar *suspend_command = "systemctl suspend";
+static gchar *reboot_command = "loginctl reboot";
+static gchar *poweroff_command = "loginctl -i poweroff";
+static gchar *suspend_command = "loginctl suspend";
 static gchar *userswitch_command = NULL;
 static gchar *logout_command = NULL;
 static gint button_timeout = 500;
@@ -70,7 +70,7 @@ static void setup_powerbar(struct Window *ctx) {
 
 	POWERBAR(ctx)->revealer = gtk_revealer_new();
 	g_object_set(POWERBAR(ctx)->revealer, "margin", 5, NULL);
-	gtk_widget_set_halign(POWERBAR(ctx)->revealer, GTK_ALIGN_CENTER);
+	gtk_widget_set_halign(POWERBAR(ctx)->revealer, GTK_ALIGN_END);
 	gtk_widget_set_valign(POWERBAR(ctx)->revealer, GTK_ALIGN_END);
 	gtk_widget_set_name(POWERBAR(ctx)->revealer, "powerbar-revealer");
 	gtk_revealer_set_reveal_child(GTK_REVEALER(POWERBAR(ctx)->revealer), TRUE);
@@ -88,6 +88,7 @@ static void setup_powerbar(struct Window *ctx) {
 	if(poweroff_command && poweroff_command[0] != '\0') {
 		POWERBAR(ctx)->poweroff_button = gtk_button_new_from_icon_name("system-shutdown-symbolic", GTK_ICON_SIZE_BUTTON);
 		gtk_widget_set_name(POWERBAR(ctx)->poweroff_button, "poweroff-button");
+		gtk_style_context_add_class(gtk_widget_get_style_context(POWERBAR(ctx)->poweroff_button), GTK_STYLE_CLASS_FLAT);
 		//gtk_widget_set_tooltip_text(POWERBAR(ctx)->poweroff_button, "Poweroff");
 		gtk_button_set_always_show_image(GTK_BUTTON(POWERBAR(ctx)->poweroff_button), TRUE);
 		if(show_labels) gtk_button_set_label(GTK_BUTTON(POWERBAR(ctx)->poweroff_button), "Poweroff");
@@ -98,6 +99,7 @@ static void setup_powerbar(struct Window *ctx) {
 	if(reboot_command && reboot_command[0] != '\0') {
 		POWERBAR(ctx)->reboot_button = gtk_button_new_from_icon_name("system-reboot-symbolic", GTK_ICON_SIZE_BUTTON);
 		gtk_widget_set_name(POWERBAR(ctx)->reboot_button, "reboot-button");
+		gtk_style_context_add_class(gtk_widget_get_style_context(POWERBAR(ctx)->reboot_button), GTK_STYLE_CLASS_FLAT);
 		//gtk_widget_set_tooltip_text(POWERBAR(ctx)->reboot_button, "Reboot");
 		gtk_button_set_always_show_image(GTK_BUTTON(POWERBAR(ctx)->reboot_button), TRUE);
 		if(show_labels) gtk_button_set_label(GTK_BUTTON(POWERBAR(ctx)->reboot_button), "Reboot");
@@ -108,6 +110,7 @@ static void setup_powerbar(struct Window *ctx) {
 	if(suspend_command && suspend_command[0] != '\0') {
 		POWERBAR(ctx)->suspend_button = gtk_button_new_from_icon_name("gtklock-powerbar-moon-outline-symbolic", GTK_ICON_SIZE_BUTTON);
 		gtk_widget_set_name(POWERBAR(ctx)->suspend_button, "suspend-button");
+		gtk_style_context_add_class(gtk_widget_get_style_context(POWERBAR(ctx)->suspend_button), GTK_STYLE_CLASS_FLAT);
 		//gtk_widget_set_tooltip_text(POWERBAR(ctx)->suspend_button, "Suspend");
 		gtk_button_set_always_show_image(GTK_BUTTON(POWERBAR(ctx)->suspend_button), TRUE);
 		if(show_labels) gtk_button_set_label(GTK_BUTTON(POWERBAR(ctx)->suspend_button), "Suspend");
@@ -119,6 +122,7 @@ static void setup_powerbar(struct Window *ctx) {
 		// No suspend icon in GTK...
 		POWERBAR(ctx)->userswitch_button = gtk_button_new_from_icon_name("system-users-symbolic", GTK_ICON_SIZE_BUTTON);
 		gtk_widget_set_name(POWERBAR(ctx)->userswitch_button, "userswitch-button");
+		gtk_style_context_add_class(gtk_widget_get_style_context(POWERBAR(ctx)->userswitch_button), GTK_STYLE_CLASS_FLAT);
 		//gtk_widget_set_tooltip_text(POWERBAR(ctx)->userswitch_button, "Switch user");
 		gtk_button_set_always_show_image(GTK_BUTTON(POWERBAR(ctx)->userswitch_button), TRUE);
 		if(show_labels) gtk_button_set_label(GTK_BUTTON(POWERBAR(ctx)->userswitch_button), "Switch user");
@@ -129,6 +133,7 @@ static void setup_powerbar(struct Window *ctx) {
 	if(logout_command && logout_command[0] != '\0') {
 		POWERBAR(ctx)->logout_button = gtk_button_new_from_icon_name("system-log-out-symbolic", GTK_ICON_SIZE_BUTTON);
 		gtk_widget_set_name(POWERBAR(ctx)->logout_button, "logout-button");
+		gtk_style_context_add_class(gtk_widget_get_style_context(POWERBAR(ctx)->logout_button), GTK_STYLE_CLASS_FLAT);
 		//gtk_widget_set_tooltip_text(POWERBAR(ctx)->logout_button, "Log out");
 		gtk_button_set_always_show_image(GTK_BUTTON(POWERBAR(ctx)->logout_button), TRUE);
 		if(show_labels) gtk_button_set_label(GTK_BUTTON(POWERBAR(ctx)->logout_button), "Log out");
