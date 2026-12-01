@@ -128,7 +128,7 @@ static void setup_powerbar(struct Window *ctx) {
 		gtk_widget_set_tooltip_text(POWERBAR(ctx)->hibernate_button, "Hibernate");
 		gtk_button_set_always_show_image(GTK_BUTTON(POWERBAR(ctx)->hibernate_button), TRUE);
 		if(show_labels) gtk_button_set_label(GTK_BUTTON(POWERBAR(ctx)->hibernate_button), "Hibernate");
-		g_signal_connect(POWERBAR(ctx)->suspend_button, "clicked", G_CALLBACK(button_clicked), hibernate_command);
+		g_signal_connect(POWERBAR(ctx)->hibernate_button, "clicked", G_CALLBACK(button_clicked), hibernate_command);
 		gtk_container_add(GTK_CONTAINER(POWERBAR(ctx)->box), POWERBAR(ctx)->hibernate_button);
 	}
 
