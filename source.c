@@ -16,6 +16,7 @@ struct powerbar {
 	GtkWidget *reboot_button;
 	GtkWidget *poweroff_button;
 	GtkWidget *suspend_button;
+	GtkWidget *hibernate_button;
 	GtkWidget *userswitch_button;
 	GtkWidget *logout_button;
 };
@@ -31,6 +32,7 @@ static gboolean linked_buttons = FALSE;
 static gchar *reboot_command = "loginctl reboot";
 static gchar *poweroff_command = "loginctl -i poweroff";
 static gchar *suspend_command = "loginctl suspend";
+static gchar *hibernate_command = "loginctl hibernate";
 static gchar *userswitch_command = NULL;
 static gchar *logout_command = NULL;
 static gint button_timeout = 500;
@@ -41,6 +43,7 @@ GOptionEntry module_entries[] = {
 	{ "reboot-command", 0, 0, G_OPTION_ARG_STRING, &reboot_command, NULL, NULL },
 	{ "poweroff-command", 0, 0, G_OPTION_ARG_STRING, &poweroff_command, NULL, NULL },
 	{ "suspend-command", 0, 0, G_OPTION_ARG_STRING, &suspend_command, NULL, NULL },
+	{ "hibernate-command", 0, 0, G_OPTION_ARG_STRING, &hibernate_command, NULL, NULL },
 	{ "userswitch-command", 0, 0, G_OPTION_ARG_STRING, &userswitch_command, NULL, NULL },
 	{ "logout-command", 0, 0, G_OPTION_ARG_STRING, &logout_command, NULL, NULL },
 	{ "button-timeout", 0, 0, G_OPTION_ARG_INT, &button_timeout, NULL, NULL },
@@ -89,7 +92,7 @@ static void setup_powerbar(struct Window *ctx) {
 		POWERBAR(ctx)->poweroff_button = gtk_button_new_from_icon_name("system-shutdown-symbolic", GTK_ICON_SIZE_BUTTON);
 		gtk_widget_set_name(POWERBAR(ctx)->poweroff_button, "poweroff-button");
 		gtk_style_context_add_class(gtk_widget_get_style_context(POWERBAR(ctx)->poweroff_button), GTK_STYLE_CLASS_FLAT);
-		//gtk_widget_set_tooltip_text(POWERBAR(ctx)->poweroff_button, "Poweroff");
+		gtk_widget_set_tooltip_text(POWERBAR(ctx)->poweroff_button, "Poweroff");
 		gtk_button_set_always_show_image(GTK_BUTTON(POWERBAR(ctx)->poweroff_button), TRUE);
 		if(show_labels) gtk_button_set_label(GTK_BUTTON(POWERBAR(ctx)->poweroff_button), "Poweroff");
 		g_signal_connect(POWERBAR(ctx)->poweroff_button, "clicked", G_CALLBACK(button_clicked), poweroff_command);
@@ -100,7 +103,7 @@ static void setup_powerbar(struct Window *ctx) {
 		POWERBAR(ctx)->reboot_button = gtk_button_new_from_icon_name("system-reboot-symbolic", GTK_ICON_SIZE_BUTTON);
 		gtk_widget_set_name(POWERBAR(ctx)->reboot_button, "reboot-button");
 		gtk_style_context_add_class(gtk_widget_get_style_context(POWERBAR(ctx)->reboot_button), GTK_STYLE_CLASS_FLAT);
-		//gtk_widget_set_tooltip_text(POWERBAR(ctx)->reboot_button, "Reboot");
+		gtk_widget_set_tooltip_text(POWERBAR(ctx)->reboot_button, "Reboot");
 		gtk_button_set_always_show_image(GTK_BUTTON(POWERBAR(ctx)->reboot_button), TRUE);
 		if(show_labels) gtk_button_set_label(GTK_BUTTON(POWERBAR(ctx)->reboot_button), "Reboot");
 		g_signal_connect(POWERBAR(ctx)->reboot_button, "clicked", G_CALLBACK(button_clicked), reboot_command);
@@ -108,15 +111,27 @@ static void setup_powerbar(struct Window *ctx) {
 	}
 
 	if(suspend_command && suspend_command[0] != '\0') {
-		POWERBAR(ctx)->suspend_button = gtk_button_new_from_icon_name("gtklock-powerbar-moon-outline-symbolic", GTK_ICON_SIZE_BUTTON);
+		POWERBAR(ctx)->suspend_button = gtk_button_new_from_icon_name("system-suspend-symbolic", GTK_ICON_SIZE_BUTTON);
 		gtk_widget_set_name(POWERBAR(ctx)->suspend_button, "suspend-button");
 		gtk_style_context_add_class(gtk_widget_get_style_context(POWERBAR(ctx)->suspend_button), GTK_STYLE_CLASS_FLAT);
-		//gtk_widget_set_tooltip_text(POWERBAR(ctx)->suspend_button, "Suspend");
+		gtk_widget_set_tooltip_text(POWERBAR(ctx)->suspend_button, "Suspend");
 		gtk_button_set_always_show_image(GTK_BUTTON(POWERBAR(ctx)->suspend_button), TRUE);
 		if(show_labels) gtk_button_set_label(GTK_BUTTON(POWERBAR(ctx)->suspend_button), "Suspend");
 		g_signal_connect(POWERBAR(ctx)->suspend_button, "clicked", G_CALLBACK(button_clicked), suspend_command);
 		gtk_container_add(GTK_CONTAINER(POWERBAR(ctx)->box), POWERBAR(ctx)->suspend_button);
 	}
+
+	if(hibernate_command && hibernate_command[0] != '\0') {
+		POWERBAR(ctx)->hibernate_button = gtk_button_new_from_icon_name("system-hibernate-symbolic", GTK_ICON_SIZE_BUTTON);
+		gtk_widget_set_name(POWERBAR(ctx)->hibernate_button, "hibernate-button");
+		gtk_style_context_add_class(gtk_widget_get_style_context(POWERBAR(ctx)->hibernate_button), GTK_STYLE_CLASS_FLAT);
+		gtk_widget_set_tooltip_text(POWERBAR(ctx)->hibernate_button, "Hibernate");
+		gtk_button_set_always_show_image(GTK_BUTTON(POWERBAR(ctx)->hibernate_button), TRUE);
+		if(show_labels) gtk_button_set_label(GTK_BUTTON(POWERBAR(ctx)->hibernate_button), "Hibernate");
+		g_signal_connect(POWERBAR(ctx)->suspend_button, "clicked", G_CALLBACK(button_clicked), hibernate_command);
+		gtk_container_add(GTK_CONTAINER(POWERBAR(ctx)->box), POWERBAR(ctx)->hibernate_button);
+	}
+
 
 	if(userswitch_command && userswitch_command[0] != '\0') {
 		// No suspend icon in GTK...
